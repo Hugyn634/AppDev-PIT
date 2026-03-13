@@ -1,0 +1,116 @@
+{
+  "info": {
+    "name": "Student Management API",
+    "description": "API endpoints for the Student Record Management System",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Get All Students",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/students",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "students"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Single Student",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/students/:id",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "students", ":id"]
+        },
+        "description": "Replace :id with an actual student ID (e.g., 1)"
+      },
+      "response": []
+    },
+    {
+      "name": "Search Students",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/students/search/:keyword",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "students", "search", ":keyword"]
+        },
+        "description": "Replace :keyword with search term (e.g., 'Dela Cruz')"
+      },
+      "response": []
+    },
+    {
+      "name": "Add New Student",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"student_number\": \"2024-00001\",\n  \"first_name\": \"Juan\",\n  \"last_name\": \"Dela Cruz\",\n  \"course\": \"BSIT\",\n  \"year_level\": 1\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/students",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "students"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update Student",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"student_number\": \"2024-00001\",\n  \"first_name\": \"Juan\",\n  \"last_name\": \"Dela Cruz\",\n  \"course\": \"BSIT\",\n  \"year_level\": 2\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/students/:id",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "students", ":id"]
+        },
+        "description": "Replace :id with the student ID to update"
+      },
+      "response": []
+    },
+    {
+      "name": "Delete Student",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/students/:id",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "students", ":id"]
+        },
+        "description": "Replace :id with the student ID to delete"
+      },
+      "response": []
+    }
+  ]
+}
